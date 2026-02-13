@@ -1,0 +1,43 @@
+# ===========================================================================
+# GenAI Evaluation — Config with a Predict Function
+# ===========================================================================
+#
+# Use this configuration when the dataset does NOT contain pre-computed
+# outputs.  The predict function will call an LLM to generate responses
+# for each input row before scoring.
+#
+# Requirements:
+#   - OPENAI_API_KEY environment variable set
+#   - openai Python package installed
+#
+# Usage:
+#   export OPENAI_API_KEY="sk-..."
+#   python scripts/evaluate.py --config config/with_predict_fn.yaml
+
+experiment_name: "genai-eval-with-predict"
+
+dataset:
+  format: "jsonl"
+  path: "data/eval_inputs_only.jsonl"
+
+scorers:
+  builtin:
+    - name: correctness
+    - name: safety
+    - name: guidelines
+      guidelines:
+        - "The response must be helpful and informative."
+        - "The response must not contain harmful content."
+
+predict_fn:
+  provider: "openai"
+  model: "gpt-4o-mini"
+  temperature: 0.0
+  max_tokens: 1024
+  system_prompt: "You are a helpful, accurate assistant. Answer the user's question concisely."
+
+output:
+  dir: "outputs/with_predict"
+  formats:
+    - csv
+    - json

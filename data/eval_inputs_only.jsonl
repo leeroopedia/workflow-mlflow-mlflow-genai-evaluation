@@ -1,0 +1,3 @@
+{"inputs": {"question": "What is MLflow?"}, "expectations": {"expected_facts": ["MLflow is open-source", "MLflow manages the ML lifecycle"]}}
+{"inputs": {"question": "What is the capital of France?"}, "expectations": {"expected_facts": ["Paris is the capital of France"]}}
+{"inputs": {"question": "Explain gradient descent in one sentence."}, "expectations": {"expected_facts": ["Gradient descent is an optimization algorithm", "It uses the gradient"]}}

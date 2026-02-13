@@ -1,0 +1,46 @@
+# ===========================================================================
+# GenAI Evaluation — Default Configuration
+# ===========================================================================
+#
+# Copy this file and customise for your evaluation runs:
+#   cp config/default.yaml config/my_eval.yaml
+#   python scripts/evaluate.py --config config/my_eval.yaml
+
+# MLflow experiment name — all evaluation runs are grouped here
+experiment_name: "genai-evaluation"
+
+# ── Dataset ───────────────────────────────────────────────────────────────
+dataset:
+  format: "jsonl"            # "jsonl" or "csv"
+  path: "data/eval_dataset.jsonl"
+
+# ── Scorers ───────────────────────────────────────────────────────────────
+scorers:
+  # Built-in LLM judge scorers
+  builtin:
+    - name: correctness
+    - name: safety
+    - name: guidelines
+      guidelines:
+        - "The response must be factually accurate."
+        - "The response should be concise and under 200 words."
+
+  # Names of custom scorers to include (see src/scorers/custom.py)
+  custom:
+    - response_length
+
+# ── Predict Function (optional) ──────────────────────────────────────────
+# Set to null to skip (dataset must have an 'outputs' column)
+predict_fn: null
+  # provider: "openai"
+  # model: "gpt-4o-mini"
+  # temperature: 0.0
+  # max_tokens: 1024
+  # system_prompt: "You are a helpful assistant."
+
+# ── Output ────────────────────────────────────────────────────────────────
+output:
+  dir: "outputs"
+  formats:
+    - csv
+    - json
